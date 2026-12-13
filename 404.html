@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070d1a">
+<title>Το ΤΑΜΕΙΟ μεταφέρθηκε</title>
+<link rel="icon" type="image/png" href="/TAMEIA/favicon-32.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0; padding: 20px; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: #070d1a;
+    background-image: radial-gradient(900px 500px at 50% -10%, rgba(77,159,255,.12), transparent 60%);
+    color: #eef2fb;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  main {
+    width: 100%; max-width: 460px; text-align: center;
+    background: rgba(17,23,38,.85); border: 1px solid rgba(255,255,255,.09);
+    border-radius: 20px; padding: 36px 28px 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+  img { width: 112px; height: 112px; display: block; margin: 0 auto 14px; border-radius: 24px; }
+  .firm { font-size: 13px; letter-spacing: .08em; color: #c9a84e; margin: 0 0 6px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+  .lead { font-size: 17px; margin: 0 0 22px; color: #d5dcec; text-wrap: pretty; }
+  .btn {
+    display: block; width: 100%; padding: 16px 14px; border-radius: 12px;
+    background: linear-gradient(135deg, #4d9fff, #2f7fe6); color: #06101f;
+    font-size: 18px; font-weight: 700; text-decoration: none; letter-spacing: .02em;
+    box-shadow: 0 6px 18px rgba(77,159,255,.3);
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible { outline: 3px solid #f4dd95; outline-offset: 3px; }
+  .addr {
+    margin: 12px 0 24px; font-size: 16px; color: #9fb1cf;
+    font-family: ui-monospace, Consolas, "Courier New", monospace; overflow-wrap: anywhere;
+    user-select: all;
+  }
+  ol { text-align: left; margin: 0; padding: 18px 18px 18px 40px; font-size: 16px;
+       background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); border-radius: 12px; }
+  li { margin: 0 0 10px; }
+  li:last-child { margin-bottom: 0; }
+  b { color: #fff; }
+  .foot { margin: 20px 0 0; font-size: 13px; color: #8493ad; }
+</style>
+</head>
+<body>
+  <main>
+    <img src="/TAMEIA/icon-192.png" alt="">
+    <p class="firm">ΑΦΟΙ ΡΟΥΣΣΑ Ο.Ε.</p>
+    <h1>Το ΤΑΜΕΙΟ μεταφέρθηκε</h1>
+    <p class="lead">Η σύνδεση γίνεται πλέον στη νέα διεύθυνση.</p>
+
+    <a class="btn" href="https://tameia.roussashub.com/">ΑΝΟΙΓΜΑ ΤΟΥ ΤΑΜΕΙΟΥ</a>
+    <p class="addr">tameia.roussashub.com</p>
+
+    <ol>
+      <li>Πάτα το μπλε κουμπί.</li>
+      <li><b>Βάλε ξανά το email και τον κωδικό σου.</b> Είναι οι ίδιοι με πριν.</li>
+      <li>Αποθήκευσε τη νέα διεύθυνση στα αγαπημένα. Στο κινητό κάνε ξανά «Προσθήκη στην αρχική οθόνη» και σβήσε το παλιό εικονίδιο.</li>
+    </ol>
+
+    <p class="foot">Αυτή η παλιά διεύθυνση δεν λειτουργεί πλέον.</p>
+  </main>
+
+  <script>
+    // Καθαρίζει ό,τι είχε αφήσει η παλιά εφαρμογή σε αυτόν τον browser
+    // (παλιός service worker και αποθηκευμένα αρχεία της), ώστε να μην ξαναεμφανιστεί.
+    (function () {
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (rs) {
+            rs.forEach(function (r) { r.unregister(); });
+          }).catch(function () {});
+        }
+        if ('caches' in window) {
+          caches.keys().then(function (ks) {
+            ks.forEach(function (k) { caches.delete(k); });
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
